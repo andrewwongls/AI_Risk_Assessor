@@ -1,0 +1,17 @@
+---
+description: Git workflow — commit, push, branches, conventional commits
+alwaysApply: true
+---
+
+# Git workflow
+
+When finishing a task or a coherent set of changes:
+
+1. **Branch**: If there is no current branch for this work (e.g. detached HEAD or no branch yet), create one with a short descriptive name before committing (e.g. `feat/add-login`, `fix/nav-overflow`).
+2. **Commit**: Stage all changes for that task, then commit with a **descriptive** message in **Conventional Commits** form:
+   - Prefix with a type: `feat:`, `fix:`, `docs:`, `refactor:`, `style:`, `test:`, `chore:`, `perf:`, `ci:`, `build:`, etc.
+   - Example: `feat: add password reset flow` or `fix: correct sidebar width on mobile`
+3. **Push**: After every commit, run `git push` (set upstream on first push: `git push -u origin <branch>` if needed).
+4. **Clean finish**: Do not end a completed task with unstaged or uncommitted changes unless the user explicitly wants a WIP state.
+
+If the folder is not yet a Git repository, initialize with `git init`, add a remote when the user provides one, then follow the same branch → commit → push flow for project changes.
