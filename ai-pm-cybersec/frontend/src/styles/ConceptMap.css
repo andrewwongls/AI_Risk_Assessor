@@ -1,0 +1,135 @@
+.concept-map {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0;
+}
+
+.concept-map h3 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.mapping-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.primary-domain,
+.relevant-domains {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+}
+
+.primary-domain h4,
+.relevant-domains h4 {
+  color: #667eea;
+  margin-bottom: 10px;
+  font-size: 0.95em;
+}
+
+.domain-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #667eea;
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.domain-badge.primary {
+  background: #764ba2;
+}
+
+.domain-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.confidence {
+  color: #999;
+  font-size: 0.85em;
+  margin-top: 8px;
+}
+
+.concepts-section,
+.intersections-section {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.concepts-section h4,
+.intersections-section h4 {
+  color: #333;
+  margin-bottom: 12px;
+  font-size: 0.95em;
+}
+
+.concepts-list,
+.intersection-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.concept-item,
+.intersection-item {
+  padding: 12px;
+  background: white;
+  border-radius: 6px;
+  border-left: 3px solid #667eea;
+}
+
+.concept-name,
+.intersection-title {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.concept-domain {
+  display: inline-block;
+  background: #667eea;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 0.75em;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.concept-def {
+  color: #666;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+.intersection-domains {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.tiny-badge {
+  display: inline-block;
+  background: #e0e0e0;
+  color: #333;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.75em;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .mapping-info {
+    grid-template-columns: 1fr;
+  }
+}

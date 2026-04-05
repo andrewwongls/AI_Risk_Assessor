@@ -1,0 +1,161 @@
+{
+  "domainId": "intersections",
+  "name": "Intersections: Multi-Domain Learning Patterns",
+  "description": "Scenarios and patterns where PMI CPMAI, MITRE ATTACK, MITRE ATLAS, and MIST AI RMF intersect. These represent real-world situations where you need expertise across domains.",
+  "multiDomainScenarios": [
+    {
+      "scenarioId": "scenario-001",
+      "title": "AI Model Security Incident Response",
+      "description": "Your company's deployed ML model for credit scoring suddenly becomes inaccurate. Investigation reveals adversarial examples are being fed into the system. How do you respond?",
+      "domains": ["cpmai", "mitre-attack", "mitre-atlas", "mist-ai-rmf"],
+      "involvedConcepts": {
+        "cpmai": ["Stakeholder Management - notify business of impact", "Communication Management - incident communication", "Risk Management - incident classification", "Execution - coordinating response team"],
+        "mitre-attack": ["Impact tactic - system disrupted", "Detection - identifying suspicious patterns", "Containment - rate limiting the API"],
+        "mitre-atlas": ["T0005: Adversarial Example Attack - evasion in inference", "T0013: Trojan Trigger Obfuscation - if backdoored vs. evasion", "Robustness techniques for recovery"],
+        "mist-ai-rmf": ["r008: Model drift or r011: Adversarial attack", "Technical risk domain", "Operational incident response procedures", "Monitoring and alerting for detection"]
+      },
+      "questionToAsk": "You're in war room. Your PM is asking for ETA on remediation, your InfoSec team is scanning for lateral movement, your ML team is assessing model robustness. How do you coordinate and communicate?",
+      "keyInsights": [
+        "CPMAI: Resource coordination + stakeholder transparency are critical during crisis",
+        "ATTACK + ATLAS: Distinguish between infrastructure compromise vs. model-specific attack",
+        "MIST AI RMF: Pre-incident planning (monitoring, recovery procedures) shortens response time",
+        "Intersection: Incident communication (CPMAI) + technical investigation (ATTACK/ATLAS) + risk governance (MIST) = coordinated response"
+      ]
+    },
+    {
+      "scenarioId": "scenario-002",
+      "title": "Supply Chain Compromise in ML Pipeline",
+      "description": "Your team is using TensorFlow, PyTorch, and a pretrained BERT model from Hugging Face. You discover a dependency package was compromised with malicious code. Risk: poisoned model in production.",
+      "domains": ["cpmai", "mitre-attack", "mitre-atlas", "mist-ai-rmf"],
+      "involvedConcepts": {
+        "cpmai": ["Scope Management - defining secure sourcing practices", "Resource Management - assigning security review roles", "Procurement Management - vetting ML dependencies", "Integration Management - securing ML pipeline"],
+        "mitre-attack": ["Initial Access tactic - compromised dependency", "Execution & Persistence - malicious code in supply chain", "T1547: Boot/Logon Autostart in container image"],
+        "mitre-atlas": ["T0001: ML Supply Chain Compromise", "T0010: Dependency Poisoning", "T0012: Model Repository Compromise", "T0002: Model Acquisition from Untrusted Source"],
+        "mist-ai-rmf": ["r005: Insufficient ML Expertise gap", "r014: Deployment Pipeline Security", "r012: Data Poisoning / Backdoor risk", "Governance & compliance (policy on approved sources)"]
+      },
+      "questionToAsk": "You find the compromised dependency. Now: 1) How do you quickly assess if your production models are affected? 2) What's your communication plan to business/customers? 3) How do you implement controls to prevent recurrence?",
+      "keyInsights": [
+        "CPMAI: Procurement strategy + resource planning (security reviews) + communication",
+        "ATTACK: Understand attack surface (where malicious code could execute)",
+        "ATLAS: Supply chain attacks are foundational risk for ML systems",
+        "MIST: Controls: dependency scanning, pinned versions, supply chain vetting",
+        "Intersection: PM coordinates response + engineers remediate + security implements controls + governance updates policy"
+      ]
+    },
+    {
+      "scenarioId": "scenario-003",
+      "title": "Model Fairness Violations & Regulatory Compliance",
+      "description": "Your hiring ML model is flagged for bias by the EEOC. Women have 20% lower hire rate than men for the same role. Investigation finds training data had gender bias. You face potential fines and reputational damage.",
+      "domains": ["cpmai", "mist-ai-rmf"],
+      "involvedConcepts": {
+        "cpmai": ["Stakeholder Management - legal, HR, board", "Communication Management - external communications/PR", "Quality Management - fairness as quality gate", "Governance - compliance oversight", "Resource Management - dedicating fairness team"],
+        "mist-ai-rmf": ["r003: Regulatory Non-Compliance (EEO law)", "r006: AI Ethics Awareness Gap", "r009: Black Box / Interpretability Risk", "r014: Deployment Pipeline Security (fairness gates)", "r017: Bias & Fairness Monitoring Gap", "Organizational risk: skills in fairness engineering"]
+      },
+      "questionToAsk": "You have to brief the board in 2 days. What do you say about: 1) What happened? 2) Business impact? 3) How do we fix it? 4) How do we prevent recurrence? 5) What's our legal exposure?",
+      "keyInsights": [
+        "CPMAI: Stakeholder management & communication are existential - this is a business crisis",
+        "MIST: Root cause analysis across governance, organizational, and technical domains",
+        "Governance intersection: Need policies on fairness, responsible AI, compliance",
+        "Organizational: Skills gap - do we have fairness engineers?",
+        "Technical: Implement fairness metrics, retraining processes, monitoring",
+        "Prevention: Fairness should be in quality gates BEFORE deployment (CPMAI quality knowledge area)"
+      ]
+    },
+    {
+      "scenarioId": "scenario-004",
+      "title": "Advanced Persistent Threat (APT) Targeting AI Infrastructure",
+      "description": "Your security team detects an APT attempting to exfiltrate proprietary ML models and training data. Initial compromise was via phishing a data scientist. Attacker has lateral movement into model registry. What's your response?",
+      "domains": ["cpmai", "mitre-attack", "mitre-atlas", "mist-ai-rmf"],
+      "involvedConcepts": {
+        "cpmai": ["Stakeholder Management - board/crisis comms", "Communication Management - incident response comms", "Resource Management - incident response team assembly", "Risk Management - incident classification & escalation", "Integration Management - coordinating teams"],
+        "mitre-attack": ["Initial Access - T1566: Phishing", "Persistence - T1136: Create Account (backdoor service account)", "Lateral Movement - T1210: Exploitation of Remote Services", "Collection - T1557/T1567: Data Collection & Exfiltration", "All 11 tactics potentially relevant"],
+        "mitre-atlas": ["T0007: Model Stealing / Extraction (goal)", "T0012: Model Repository Compromise (current state)", "T0003: Probing ML API (reconnaissance phase possible)"],
+        "mist-ai-rmf": ["r013: Model Extraction IP Theft", "r015: Cloud Infrastructure Risk", "r016: Inadequate Model Observability (detection failure)", "r018: Slow Incident Detect/Response", "Governance: Incident response plan", "Ops: Detection & response playbooks"]
+      },
+      "questionToAsk": "You're in the incident command center. 1) What's your containment strategy to stop exfiltration? 2) How do you assess damage (what was stolen)? 3) How do you communicate with executives, customers, regulators? 4) What's your investigation & forensics plan? 5) How do you harden defenses post-incident?",
+      "keyInsights": [
+        "CPMAI: Incident management is a PRIMARY skillset - resource coordination, stakeholder comms, escalation",
+        "ATTACK: Full kill chain - from phishing through exfiltration; understand each phase for detection & containment",
+        "ATLAS: Model theft is a top threat; understand extraction vectors to defend",
+        "MIST: Governance (IR plan exists?), Technical (architecture hardened?), Ops (monitoring enabled?), Data (encryption?)",
+        "Intersection: PM leads organizational response (CPMAI); Security conducts technical investigation (ATTACK/ATLAS); Teams implement long-term controls (MIST)"
+      ]
+    },
+    {
+      "scenarioId": "scenario-005",
+      "title": "Model Version Control & Governance Failure",
+      "description": "Your organization deployed a new recommendation model to production. Customer complaints surge. You investigate and find: outdated model was deployed, not the new one. Root cause: no proper model versioning/registry. Multiple teams confused about which model is prod. How do you fix?",
+      "domains": ["cpmai", "mitre-atlas", "mist-ai-rmf"],
+      "involvedConcepts": {
+        "cpmai": ["Integration Management - model deployment process", "Quality Management - quality gates before deployment", "Communication Management - team clarity on process", "Resource Management - MLOps role definition"],
+        "mitre-atlas": ["T0012: Model Repository Compromise risk increases without governance", "T0007: Model Extraction risk if model versions untracked"],
+        "mist-ai-rmf": ["r014: Deployment Pipeline Security", "r015: Infrastructure visibility into which model is running", "r016: Observability - unclear which model version is deployed", "Operational risk: versioning process", "Organizational risk: roles/responsibilities unclear"]
+      },
+      "questionToAsk": "Design a model governance framework. Address: 1) Model versioning & registry? 2) Approval process before deployment? 3) Rollback procedures? 4) Who owns each step? 5) How do you communicate status to stakeholders?",
+      "keyInsights": [
+        "CPMAI: Integration, quality, communication are ALL critical",
+        "MIST: Operational (process & procedures), Governance (ownership), Technical (infrastructure)",
+        "ATLAS: Clear versioning & provenance reduce supply chain attack surface",
+        "Prevention: Design process right the first time (planning CPMAI knowledge area)",
+        "Intersection: PM designs process + coordinates teams + ensures communication + quality gates"
+      ]
+    },
+    {
+      "scenarioId": "scenario-006",
+      "title": "Adversarial Attack During High-Stakes Deployment",
+      "description": "Your self-driving car team is deploying to 5 new cities. On day 1, security research reveals physical adversarial patches can fool object detection. Your system could misidentify stop signs. You have 48 hours to decide: deploy with known vulnerability or delay rollout?",
+      "domains": ["cpmai", "mitre-atlas", "mist-ai-rmf"],
+      "involvedConcepts": {
+        "cpmai": ["Stakeholder Management - CEO, board, cities, customers", "Risk Management - risk assessment and acceptance", "Communication - crisis communication if incidents occur", "Time Management - delay vs. risk tradeoff", "Resource Management - rapid response if deployed"],
+        "mitre-atlas": ["T0005: Adversarial Example Attack - physical patches", "T0003: Crafting Adversarial Inputs", "Robustness & risk of adversarial attack"],
+        "mist-ai-rmf": ["r010: Edge Case / Out-of-Distribution Failure", "r011: Adversarial Attack (evasion)", "r014: Deployment Pipeline Security (robustness testing)", "r018: Incident Response readiness"]
+      },
+      "questionToAsk": "You must present 2 options to the board: 1) Deploy with mitigation X and accept residual risk Y, or 2) Delay rollout by Z weeks. For each option, define: technical readiness, risk level, business impact, communication strategy, incident response plan if something goes wrong.",
+      "keyInsights": [
+        "CPMAI: This is a core CPMAI decision - risk acceptance, stakeholder engagement, time/scope/cost tradeoff",
+        "ATLAS: Understand adversarial robustness gaps; can you mitigate or only reduce severity?",
+        "MIST: Risk assessment (likelihood, impact) + risk response (avoid, reduce, accept, transfer)",
+        "Governance intersection: Clear risk escalation & approval authority is critical",
+        "Intersection: Technical team assesses robustness → CPMAI brings risk to exec → Org decides risk appetite → Communication plan executed"
+      ]
+    }
+  ],
+  "conversationPatterns": [
+    {
+      "pattern": "When You Hear: 'Our model is failing in production'",
+      "cpmai": "First: Understand impact & stakeholders. 2nd: Manage communications. 3rd: Resource your incident team. 4th: Plan recovery.",
+      "mitre-attack": "Was this infrastructure attack, data exfiltration, or system disruption?",
+      "mitre-atlas": "Was this model drift, adversarial attack, poisoning, or extraction attempt?",
+      "mist-ai-rmf": "Classify risk domain. Is this data quality, infrastructure, ops, or governance failure?"
+    },
+    {
+      "pattern": "When You Hear: 'We found a security vulnerability in our ML pipeline'",
+      "cpmai": "Scope the issue. Who's impacted? Business continuity? Resource the fix.",
+      "mitre-attack": "Map vulnerability to ATTACK tactic. Could attacker leverage it for lateral movement or persistence?",
+      "mitre-atlas": "Map vulnerability to ATLAS. Is attack surface model-specific or infrastructure?",
+      "mist-ai-rmf": "Risk assessment. Likelihood? Impact? Mitigations? Is this a show-stopper?"
+    },
+    {
+      "pattern": "When You Hear: 'Our model results are biased against [protected group]'",
+      "cpmai": "Legal/compliance escalation. Stakeholder communication. Resource fairness team. Plan remediation.",
+      "mitre-attack": "Could this be poisoning attack? Or is it inherent data bias?",
+      "mitre-atlas": "Relevant if adversarial - but more often organizational/ethics issue",
+      "mist-ai-rmf": "Root cause analysis - is this organizational (skills gap), technical (training data), governance (no fairness policy), or operational (no monitoring)?"
+    },
+    {
+      "pattern": "When You Hear: 'We want to deploy a third-party model/dataset'",
+      "cpmai": "Procurement & integration management. Resource vetting. Scope integration effort.",
+      "mitre-attack": "Supply chain risk - is source trusted? Could compromise be ongoing?",
+      "mitre-atlas": "ATLAS T0001/T0010/T0012 - supply chain attack vectors. Vetting process?",
+      "mist-ai-rmf": "Organizational capability - do you have experts to audit? Technical - testing & validation? Governance - policy on approved sources?"
+    }
+  ],
+  "keyTakeaways": [
+    "CPMAI is the orchestrator: project management sets the governance, process, and stakeholder engagement that enables security and risk management",
+    "ATTACK provides foundation: understand how infrastructure can be compromised to protect AI systems",
+    "ATLAS extends ATTACK: AI-specific attack vectors (model poisoning, evasion, extraction) require specialized defenses",
+    "MIST is the framework: systematically identify, assess, and respond to risks across governance, organizational, technical, operational, and data domains",
+    "Intersection intelligence: a domain expert must understand how decisions in one domain ripple to others (e.g., PM timeline pressure → security shortcuts → model robustness gaps)",
+    "Career advantage: those who can articulate these intersections will stand out to hiring managers - you're not just PM or just security, you're a strategist who sees the whole AI system"
+  ]
+}

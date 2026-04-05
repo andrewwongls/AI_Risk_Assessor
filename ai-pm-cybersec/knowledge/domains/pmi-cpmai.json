@@ -1,0 +1,123 @@
+{
+  "domainId": "pmi-cpmai",
+  "name": "PMI CPMAI - Project Management in AI",
+  "description": "Certified Project Management in Managing AI - focuses on managing AI projects from initiation through closure with emphasis on data, team dynamics, and stakeholder engagement",
+  "frameworks": [
+    {
+      "id": "cpmai-process-groups",
+      "name": "Five Process Groups for AI Projects",
+      "concepts": [
+        {
+          "id": "initiating",
+          "name": "Initiating",
+          "definition": "Define project scope, objectives, and initial requirements specific to AI systems. Key consideration: data availability, ethical implications, regulatory needs.",
+          "examples": ["AI model development project kickoff with stakeholder alignment", "Defining success metrics for NLP classifier"]
+        },
+        {
+          "id": "planning",
+          "name": "Planning",
+          "definition": "Create detailed project plan including data strategy, model selection, team roles. AI-specific: data pipeline planning, validation strategy.",
+          "examples": ["Creating data annotation roadmap", "Planning model iteration cycles", "Defining performance benchmarks"]
+        },
+        {
+          "id": "executing",
+          "name": "Executing",
+          "definition": "Direct and manage project work including model training, quality assurance. Teams: data scientists, ML engineers, QA specialists.",
+          "examples": ["Conducting model training sprints", "Cross-functional team coordination", "Stakeholder communication during iteration"]
+        },
+        {
+          "id": "monitoring-controlling",
+          "name": "Monitoring & Controlling",
+          "definition": "Track progress against plan, manage changes, ensure quality. AI-specific metrics: model drift, data quality, performance degradation.",
+          "examples": ["Model performance monitoring dashboards", "Detecting data drift and triggering retraining", "Change request management for model updates"]
+        },
+        {
+          "id": "closing",
+          "name": "Closing",
+          "definition": "Finalize model deployment, document lessons learned. Includes monitoring post-deployment performance.",
+          "examples": ["Model deployment to production", "Documenting model card and model registry entry", "Post-launch performance review"]
+        }
+      ]
+    },
+    {
+      "id": "cpmai-knowledge-areas",
+      "name": "Ten Knowledge Areas (AI-Adapted)",
+      "concepts": [
+        {
+          "id": "integration-management",
+          "name": "Integration Management",
+          "definition": "Coordinate all AI project components: data pipeline, model development, infrastructure, deployment.",
+          "examples": ["Integrating ML pipeline with production infrastructure", "Managing model serving layer integration"]
+        },
+        {
+          "id": "scope-management",
+          "name": "Scope Management",
+          "definition": "Define what the AI model will and won't do. Critical: feature scope, model explainability requirements, bias constraints.",
+          "examples": ["Scoping NLP model capabilities (language support, domain coverage)", "Defining fairness constraints"]
+        },
+        {
+          "id": "resource-management",
+          "name": "Resource Management",
+          "definition": "Acquire & develop AI teams: data engineers, ML engineers, domain experts, ethics reviewers.",
+          "examples": ["Hiring ML specialists", "Upskilling existing teams on AI frameworks", "Managing distributed data science teams"]
+        },
+        {
+          "id": "risk-management",
+          "name": "Risk Management",
+          "definition": "Identify & mitigate AI-specific risks: model failure, data quality issues, bias, security threats, regulatory violations.",
+          "examples": ["Adversarial attack planning", "Data privacy breach risk mitigation", "Model explainability audit planning"]
+        },
+        {
+          "id": "stakeholder-management",
+          "name": "Stakeholder Management",
+          "definition": "Engage business leaders, compliance, users. AI-specific: communicating model uncertainty, ethical implications.",
+          "examples": ["Board presentations on model ROI vs. risk", "Ensuring legal/compliance sign-off for AI deployment", "User training on model limitations"]
+        },
+        {
+          "id": "communication-management",
+          "name": "Communication Management",
+          "definition": "Ensure clear information flow: technical metrics to business stakeholders, decisions, risks.",
+          "examples": ["Translating precision/recall for business impact", "Communicating model retraining needs to stakeholders", "Incident communication post-deployment failure"]
+        },
+        {
+          "id": "quality-performance-management",
+          "name": "Quality & Performance Management",
+          "definition": "Define & monitor AI model quality: accuracy, fairness, explainability, safety, robustness.",
+          "examples": ["Setting fairness thresholds across demographic groups", "Defining acceptable latency/throughput", "Establishing model quality gates before deployment"]
+        },
+        {
+          "id": "procurement-management",
+          "name": "Procurement Management",
+          "definition": "Source AI tools, cloud infrastructure, data vendors, third-party models.",
+          "examples": ["Selecting ML platform (AWS SageMaker, Databricks)", "Licensing pretrained models or data", "Managing vendor SLAs for API services"]
+        },
+        {
+          "id": "financial-management",
+          "name": "Financial Management",
+          "definition": "Manage AI project budget: compute costs, team salary, data acquisition, tools.",
+          "examples": ["GPU/TPU cost forecasting", "ROI analysis for model investment", "Optimization for cloud compute spending"]
+        },
+        {
+          "id": "governance-regulatory",
+          "name": "Governance & Regulatory",
+          "definition": "Ensure compliance: data privacy (GDPR, CCPA), AI ethics, industry regulation. AI-specific: model governance, bias testing.",
+          "examples": ["GDPR compliance for data collection", "AI ethics review board oversight", "Model monitoring for regulatory requirements"]
+        }
+      ]
+    }
+  ],
+  "keyTerms": {
+    "project": "A temporary endeavor to create unique deliverable(s) - in AI context: trained model, deployment system, or AI-enabled product",
+    "process": "A series of actions directed toward a result",
+    "triple-constraint": "Scope, Time, Cost tradeoff",
+    "stakeholder": "Individual or group with interest in AI project outcome",
+    "artifact": "Tangible output (e.g., dataset, model checkpoint, deployment pipeline)",
+    "model-drift": "Degradation of model performance over time due to data or environment changes"
+  },
+  "intersectionPoints": {
+    "with-mitre-attack": ["Incident response communication", "Stakeholder engagement during security breaches", "Risk management for model poisoning attacks"],
+    "with-mitre-atlas": ["AI-specific risk categorization", "Model robustness testing planning", "Supply chain security in model development"],
+    "with-mist-ai-rmf": ["Risk governance framework integration", "Mitigation strategy implementation", "Continuous monitoring and control"],
+    "with-mitre-attack-and-atlas": ["Holistic AI project security planning", "Cross-domain incident response", "Enterprise-level AI governance"]
+  }
+}

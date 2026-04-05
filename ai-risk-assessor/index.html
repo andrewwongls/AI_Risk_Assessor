@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Risk Assessor</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 40px auto; background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    h1 { text-align: center; color: #333; }
+    label { font-weight: bold; display: block; margin-bottom: 8px; }
+    textarea { width: 100%; min-height: 80px; padding: 8px; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 16px; font-size: 1rem; }
+    button { background: #0078d4; color: #fff; border: none; padding: 10px 24px; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+    button:hover { background: #005fa3; }
+    table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f0f4f8; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI Risk Assessor</h1>
+    <form id="riskForm">
+      <label for="systemDesc">Describe your AI system:</label>
+      <textarea id="systemDesc" required placeholder="E.g., An AI chatbot for customer support..."></textarea>
+      <button type="submit">Assess Risks</button>
+    </form>
+    <div id="riskResult" class="hidden"></div>
+  </div>
+  <script>
+    const form = document.getElementById('riskForm');
+    const resultDiv = document.getElementById('riskResult');
+
+    function generateRiskRegister(description) {
+      // Simple static risk examples for demo; replace with real logic or API call
+      if (!description.trim()) return [];
+      return [
+        { risk: 'Data Privacy Breach', likelihood: 'Medium', impact: 'High', mitigation: 'Encrypt data, access controls' },
+        { risk: 'Model Bias', likelihood: 'High', impact: 'Medium', mitigation: 'Bias testing, diverse data' },
+        { risk: 'Adversarial Attacks', likelihood: 'Low', impact: 'High', mitigation: 'Robustness testing' },
+        { risk: 'System Downtime', likelihood: 'Medium', impact: 'Medium', mitigation: 'Redundancy, monitoring' }
+      ];
+    }
+
+    function renderTable(risks) {
+      if (!risks.length) return '<p>No risks identified.</p>';
+      let html = '<table><thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr></thead><tbody>';
+      for (const r of risks) {
+        html += `<tr><td>${r.risk}</td><td>${r.likelihood}</td><td>${r.impact}</td><td>${r.mitigation}</td></tr>`;
+      }
+      html += '</tbody></table>';
+      return html;
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const desc = document.getElementById('systemDesc').value;
+      const risks = generateRiskRegister(desc);
+      resultDiv.innerHTML = renderTable(risks);
+      resultDiv.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

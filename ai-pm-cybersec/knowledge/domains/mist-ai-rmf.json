@@ -1,0 +1,305 @@
+{
+  "domainId": "mist-ai-rmf",
+  "name": "MIST AI Risk Management Framework",
+  "description": "Comprehensive AI risk management framework covering governance, organizational, technical, and operational risk domains. Provides structured approach to identify, assess, and mitigate AI-specific risks.",
+  "riskDomains": [
+    {
+      "domainId": "governance",
+      "domainName": "Governance & Oversight",
+      "description": "Organizational structures and processes for AI risk oversight",
+      "riskCategories": [
+        {
+          "id": "gov-001",
+          "name": "AI Governance Structure",
+          "description": "Risk from lack of clear accountability for AI systems and decisions",
+          "risks": [
+            {
+              "riskId": "r001",
+              "title": "Unclear AI Accountability",
+              "definition": "No clear owner or decision-maker for AI system failures, ethical issues, or incidents",
+              "examples": ["Model failure → unclear who owns mitigation", "Bias complaint → no clear escalation path", "Security breach from model → no incident commander"],
+              "mitigations": ["Chief AI Officer role", "AI governance board", "Clear RACI for AI decisions", "Incident response plan"]
+            },
+            {
+              "riskId": "r002",
+              "title": "Inadequate Risk Governance",
+              "definition": "Risk governance not integrated with enterprise risk management",
+              "examples": ["AI risks not tracked in risk register", "AI risk appetite not defined", "No risk escalation from AI team to executive"],
+              "mitigations": ["Enterprise risk framework alignment", "Risk appetite statement", "Board-level reporting", "Integrated risk dashboard"]
+            }
+          ]
+        },
+        {
+          "id": "gov-002",
+          "name": "Policy & Regulatory Compliance",
+          "description": "Risk from non-compliance with applicable regulations and policies",
+          "risks": [
+            {
+              "riskId": "r003",
+              "title": "Regulatory Non-Compliance",
+              "definition": "AI system violates regulatory requirements (GDPR, CCPA, FCA, AI Act, etc.)",
+              "examples": ["GDPR: no consent for data processing in model", "CCPA: no right to delete in AI system", "EU AI Act: high-risk AI not registered"],
+              "mitigations": ["Legal review of AI systems", "Privacy impact assessment", "Compliance monitoring", "Regulatory intelligence team"]
+            },
+            {
+              "riskId": "r004",
+              "title": "Policy Violations",
+              "definition": "AI system violates internal policy (data usage, fairness, transparency)",
+              "examples": ["Using prohibited data source", "Model fairness criteria not met", "Undocumented AI deployment"],
+              "mitigations": ["Policy enforcement", "Regular audits", "Policy training", "Automated compliance checks"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domainId": "organizational",
+      "domainName": "Organizational & People",
+      "description": "Risks related to people, skills, and organizational capability",
+      "riskCategories": [
+        {
+          "id": "org-001",
+          "name": "Capability & Skills",
+          "description": "Risk from insufficient skills or expertise to manage AI systems",
+          "risks": [
+            {
+              "riskId": "r005",
+              "title": "Insufficient ML Expertise",
+              "definition": "Team lacks expertise to develop, validate, or operate ML systems securely and safely",
+              "examples": ["Model developers unaware of adversarial evasion", "No ML security specialist", "Operations team can't debug model failures"],
+              "mitigations": ["Hiring ML specialists", "Training and upskilling", "External consulting", "CoEs (Centers of Excellence)"]
+            },
+            {
+              "riskId": "r006",
+              "title": "AI Ethics Awareness Gap",
+              "definition": "Team lacks understanding of bias, fairness, transparency, and ethics in AI",
+              "examples": ["Unaware of bias in training data", "No fairness testing before deployment", "Model predictions not explainable"],
+              "mitigations": ["Ethics training", "Bias detection tools", "Ethics review process", "Diverse teams"]
+            }
+          ]
+        },
+        {
+          "id": "org-002",
+          "name": "Team Dynamics & Collaboration",
+          "description": "Risk from poor communication or collaboration across AI team",
+          "risks": [
+            {
+              "riskId": "r007",
+              "title": "Silos Between Data/ML/Ops",
+              "definition": "Data scientists, ML engineers, and operations teams not coordinating, leading to production failures",
+              "examples": ["Data scientist: model trained on non-representative data", "ML engineer: no deployment pipeline", "Ops: can't monitor model drift"],
+              "mitigations": ["MLOps as standard practice", "Cross-functional teams", "Shared KPIs", "Integrated CI/CD"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domainId": "technical",
+      "domainName": "Technical & Model Risk",
+      "description": "Risks related to model performance, robustness, and infrastructure",
+      "riskCategories": [
+        {
+          "id": "tech-001",
+          "name": "Model Performance & Reliability",
+          "description": "Risk from degraded or unreliable model performance",
+          "risks": [
+            {
+              "riskId": "r008",
+              "title": "Model Drift",
+              "definition": "Model performance degrades over time due to data distribution change or model aging",
+              "examples": ["Classifier trained on 2020 data → poor on 2024 data", "Economic model assumes pre-pandemic conditions", "Recommendation model biased toward old products"],
+              "mitigations": ["Continuous monitoring of model metrics", "Automated retraining pipelines", "Drift detection alerts", "Regular model refreshes"]
+            },
+            {
+              "riskId": "r009",
+              "title": "Black Box / Interpretability Risk",
+              "definition": "Model predictions not explainable, causing trust issues or compliance violations",
+              "examples": ["Credit denial without explanation", "Model-based hiring decision → discrimination claim", "Medical diagnosis without reasoning"],
+              "mitigations": ["SHAP/LIME for local explanations", "Model-agnostic interpretability", "Surrogate models", "Compliance explainability requirements"]
+            },
+            {
+              "riskId": "r010",
+              "title": "Edge Case / Out-of-Distribution Failure",
+              "definition": "Model fails on rare or unforeseen scenarios outside training distribution",
+              "examples": ["Self-driving car encounters unusual road marking", "NLP model on slang or new language", "Anomaly detector fails on novel attack"],
+              "mitigations": ["Diverse training data", "Adversarial testing", "Out-of-distribution detection", "Graceful degradation strategies"]
+            }
+          ]
+        },
+        {
+          "id": "tech-002",
+          "name": "Model Robustness & Security",
+          "description": "Risk from model attack or manipulation",
+          "risks": [
+            {
+              "riskId": "r011",
+              "title": "Adversarial Attack (Evasion)",
+              "definition": "Crafted inputs cause model misclassification (links to MITRE ATLAS T0005)",
+              "examples": ["Adversarial image fooling object detector", "Jailbreak LLM", "Fool voice recognition system"],
+              "mitigations": ["Adversarial training", "Input validation & sanitization", "Anomaly detection", "Robust model architectures"]
+            },
+            {
+              "riskId": "r012",
+              "title": "Data Poisoning / Backdoor",
+              "definition": "Training data manipulated to introduce trojan trigger or degrade model (links to MITRE ATLAS T0006)",
+              "examples": ["Backdoor in training data", "Label flipping in dataset", "Poisoned supply chain model"],
+              "mitigations": ["Data validation & integrity checks", "Robust training methods", "Model testing for triggers", "Secure data provenance"]
+            },
+            {
+              "riskId": "r013",
+              "title": "Model Extraction / IP Theft",
+              "definition": "Model stolen or extracted via queries or unauthorized access (links to MITRE ATLAS T0007)",
+              "examples": ["Extracting model via API queries", "Stealing model weights from cloud storage", "Competitor replicates proprietary model"],
+              "mitigations": ["API rate limiting", "Model access control & encryption", "Query monitoring", "Watermarking & fingerprinting"]
+            }
+          ]
+        },
+        {
+          "id": "tech-003",
+          "name": "Infrastructure & Deployment",
+          "description": "Risk from infrastructure vulnerabilities or deployment issues",
+          "risks": [
+            {
+              "riskId": "r014",
+              "title": "Deployment Pipeline Security",
+              "definition": "Insecure deployment process allows malicious code or models into production",
+              "examples": ["Malicious model in CI/CD pipeline", "No code review for production model", "Untracked model version deployed"],
+              "mitigations": ["CI/CD security hardening", "Code review process", "Model registry & versioning", "Immutable deployments"]
+            },
+            {
+              "riskId": "r015",
+              "title": "Cloud or Compute Infrastructure Risk",
+              "definition": "Vulnerability in cloud platform or compute where model runs",
+              "examples": ["AWS SageMaker misconfiguration → data leaked", "Kubernetes cluster compromised → models stolen", "GPU sharing → side-channel attack"],
+              "mitigations": ["Infrastructure hardening", "Least privilege access", "Network segmentation", "Resource isolation"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domainId": "operational",
+      "domainName": "Operational & Monitoring",
+      "description": "Risks in model operations, monitoring, and incident response",
+      "riskCategories": [
+        {
+          "id": "op-001",
+          "name": "Monitoring & Observability",
+          "description": "Risk from insufficient visibility into model performance and health",
+          "risks": [
+            {
+              "riskId": "r016",
+              "title": "Inadequate Model Observability",
+              "definition": "Lack of monitoring and alerting for model performance, failures, or anomalies",
+              "examples": ["Model degradation undetected for weeks", "No alerts for inference latency increase", "Prediction distribution shift invisible"],
+              "mitigations": ["Comprehensive monitoring dashboard", "Automated alerts for performance thresholds", "Model health API", "Centralized logging"]
+            },
+            {
+              "riskId": "r017",
+              "title": "Bias & Fairness Monitoring Gap",
+              "definition": "No ongoing monitoring for bias or fairness violations post-deployment",
+              "examples": ["Model fairness degraded but undetected", "Demographic bias emerges over time", "False negative rate diverges by group"],
+              "mitigations": ["Fairness metrics in dashboard", "Disaggregated performance monitoring", "Regular bias audits", "Fairness alerts"]
+            }
+          ]
+        },
+        {
+          "id": "op-002",
+          "name": "Incident Response & Recovery",
+          "description": "Risk from inability to respond to or recover from incident",
+          "risks": [
+            {
+              "riskId": "r018",
+              "title": "Slow Incident Detection / Response",
+              "definition": "Model failure, attack, or data breach not detected quickly, allowing damage to accumulate",
+              "examples": ["Model poisoning not detected for days", "Data exfiltration ongoing for weeks", "Model serving degradation affects users for hours"],
+              "mitigations": ["Real-time alerting", "Incident response playbooks", "On-call rotation", "Disaster recovery drills"]
+            },
+            {
+              "riskId": "r019",
+              "title": "Lack of Model Recovery / Rollback",
+              "definition": "Unable to quickly recover or roll back to previous model version",
+              "examples": ["Buggy model deployed → can't revert", "Poisoned update → no clean checkpoint", "Cascade failure affects all dependent models"],
+              "mitigations": ["Model versioning & rollback capability", "Staged rollout", "Previous model checkpoints archived", "Canary deployments"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domainId": "data",
+      "domainName": "Data & Privacy",
+      "description": "Risks related to data quality, privacy, and security",
+      "riskCategories": [
+        {
+          "id": "data-001",
+          "name": "Data Quality & Governance",
+          "description": "Risk from poor data quality or governance",
+          "risks": [
+            {
+              "riskId": "r020",
+              "title": "Data Quality Issues",
+              "definition": "Training or inference data contains errors, missing values, or inconsistencies",
+              "examples": ["Label errors in training set", "Missing feature values → imputation errors", "Data inconsistency between systems"],
+              "mitigations": ["Data quality checks", "Data profiling", "Automated validation", "Data stewardship program"]
+            },
+            {
+              "riskId": "r021",
+              "title": "Data Lineage & Provenance Unknown",
+              "definition": "Origin or transformation history of training data not tracked",
+              "examples": ["Don't know where dataset came from", "Data transformations not documented", "Can't audit data for regulatory compliance"],
+              "mitigations": ["Data cataloging", "Metadata tagging", "Pipeline documentation", "Automated lineage tracking"]
+            }
+          ]
+        },
+        {
+          "id": "data-002",
+          "name": "Privacy & Confidentiality",
+          "description": "Risk from privacy violations or sensitive data exposure",
+          "risks": [
+            {
+              "riskId": "r022",
+              "title": "Privacy Leakage",
+              "definition": "Model or inference results leak sensitive information about training data or individuals",
+              "examples": ["Model can be inverted to recover training data", "Model membership inference to identify if person in training set", "PII leaked in model outputs"],
+              "mitigations": ["Differential privacy", "Privacy-preserving ML", "Model testing for leakage", "Output filtering"]
+            },
+            {
+              "riskId": "r023",
+              "title": "Unauthorized Data Access",
+              "definition": "Sensitive training or inference data accessed by unauthorized parties",
+              "examples": ["Training data breached from cloud storage", "Model features expose PII", "Inference logs contain sensitive information"],
+              "mitigations": ["Access controls & encryption", "Data classification", "Audit logging", "DLP solutions"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "riskAssessmentFramework": {
+    "steps": [
+      "1. Risk Identification: Brainstorm potential risks across domains (governance, org, technical, operational, data)",
+      "2. Risk Analysis: Assess likelihood and impact for each risk",
+      "3. Risk Prioritization: Rank risks by severity (likelihood × impact)",
+      "4. Risk Response: Develop mitigations (avoid, reduce, transfer, accept)",
+      "5. Risk Monitoring: Continuously track risk status and effectiveness of controls"
+    ],
+    "likelihoodScale": ["Very Low (1-20%)", "Low (21-40%)", "Medium (41-60%)", "High (61-80%)", "Very High (81-100%)"],
+    "impactScale": ["Negligible", "Minor", "Moderate", "Major", "Critical"],
+    "riskPrioritization": "Risks plotted on 5×5 risk matrix; top-right quadrant = highest priority"
+  },
+  "keyTerms": {
+    "risk": "Uncertainty that could impact AI system objectives",
+    "threat": "Potential mechanism that could cause harm",
+    "vulnerability": "Weakness that could be exploited",
+    "control": "Mitigation to reduce risk",
+    "risk-appetite": "Acceptable level of risk for organization",
+    "risk-tolerance": "Willingness to bear risk for business benefit"
+  },
+  "intersectionPoints": {
+    "with-cpmai": ["Risk management as core CPMAI knowledge area", "Stakeholder communication about risks", "Resource planning for risk mitigation team"],
+    "with-mitre-attack": ["Threat modeling using ATTACK framework", "Incident response procedures", "Security monitoring implementation"],
+    "with-mitre-atlas": ["ML-specific threat catalog", "Mitigation controls for each ATLAS technique", "Attack detection and response"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ai-pm-cybersec-learning-tool",
+  "version": "1.0.0",
+  "description": "Interactive learning tool at the intersection of AI Project Management (PMI CPMAI) and AI Cybersecurity (MITRE ATTACK, ATLAS, MIST AI RMF)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "install-all": "npm install && npm install -w backend && npm install -w frontend"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.1"
+  }
+}

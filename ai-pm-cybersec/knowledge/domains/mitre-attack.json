@@ -1,0 +1,229 @@
+{
+  "domainId": "mitre-attack",
+  "name": "MITRE ATT&CK - Adversarial Tactics, Techniques, and Procedures",
+  "description": "Framework for adversarial tactics and techniques based on real-world observations. Covers Enterprise, Mobile, and ICS domains. Focus here: tactics and procedures that impact AI systems and infrastructure.",
+  "matrix": [
+    {
+      "tacticId": "T0001",
+      "tacticName": "Reconnaissance",
+      "description": "Adversary gathers information to plan future operations. For AI: probing model endpoints, fingerprinting ML infrastructure.",
+      "techniques": [
+        {
+          "id": "T1592",
+          "name": "Gather Victim Host Information",
+          "definition": "Collect data about target systems. For AI: discovering model architecture, input/output specification via API probing.",
+          "examples": ["Testing ML API endpoints to infer model type", "Analyzing model response times to estimate architecture"],
+          "mitigations": ["API rate limiting", "Query logging and monitoring", "Obfuscating model information"]
+        },
+        {
+          "id": "T1598",
+          "name": "Phishing for Information",
+          "definition": "Use social engineering to extract information about AI systems or datasets.",
+          "examples": ["Phishing ML team for model details", "Social engineering access to training data"],
+          "mitigations": ["Security awareness training", "Email filtering", "Access controls on sensitive info"]
+        }
+      ]
+    },
+    {
+      "tacticId": "T0002",
+      "tacticName": "Initial Access",
+      "description": "Techniques to gain initial foothold in network hosting AI infrastructure.",
+      "techniques": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "definition": "Exploit vulnerability in ML service API or web interface to gain access.",
+          "examples": ["SQLi on model serving endpoint", "RCE via model inference API vulnerability"],
+          "mitigations": ["Regular security patching", "WAF rules", "Input validation", "Penetration testing"]
+        },
+        {
+          "id": "T1566",
+          "name": "Phishing",
+          "definition": "Send malicious email to team members with access to AI systems.",
+          "examples": ["Phishing ML engineers for credentials", "Malware-laden notebooks (Jupyter)"],
+          "mitigations": ["Email security gateway", "MFA on accounts", "Security training"]
+        }
+      ]
+    },
+    {
+      "tacticId": "T0003",
+      "tacticName": "Execution",
+      "description": "Techniques for running code or commands within AI infrastructure.",
+      "techniques": [
+        {
+          "id": "T1204",
+          "name": "User Execution",
+          "definition": "Trick user into executing malicious code, e.g., within Jupyter notebook or model training script.",
+          "examples": ["Malicious notebook in shared Git repo", "Trojanized training script"],
+          "mitigations": ["Code review process", "Sandboxed notebook execution", "Supply chain security checks"]
+        },
+        {
+          "id": "T1053",
+          "name": "Scheduled Task/Job",
+          "definition": "Set up scheduled job to exfiltrate data or run backdoor within ML infrastructure.",
+          "examples": ["Cron job exfiltrating model outputs", "Scheduled data theft from training pipeline"],
+          "mitigations": ["Process monitoring", "Least privilege scheduling", "Audit logging"]
+        }
+      ]
+    },
+    {
+      "tacticId": "T0004",
+      "tacticName": "Persistence",
+      "description": "Techniques to maintain long-term presence within AI infrastructure.",
+      "techniques": [
+        {
+          "id": "T1136",
+          "name": "Create Account",
+          "definition": "Create service account or user account to maintain access to ML infrastructure.",
+          "examples": ["Creating backdoor service account in ML platform", "Adding rogue model registry account"],
+          "mitigations": ["Account creation auditing", "Regular account reviews", "Least privilege"]
+        },
+        {
+          "id": "T1547",
+          "name": "Boot or Logon Autostart Execution",
+          "definition": "Set code to run automatically on ML server startup (model training VM, Kubernetes pod).",
+          "examples": ["Autostart script in model container image", "Persistence in training environment"],
+          "mitigations": ["Container image scanning", "Startup script auditing", "Immutable infrastructure"]
+        }
+      ]
+    },
+    {
+      "tacticId": "T0005",
+      "tacticName": "Privilege Escalation",
+      "description": "Gaining higher-level permissions within AI systems.",
+      "techniques": [
+        {
+          "id": "T1548",
+          "name": "Abuse Elevation Control Mechanism",
+          "definition": "Exploit sudo, AppArmor, or other controls to escalate privileges in ML environment.",
+          "examples": ["Escaping container to host", "Sudo misconfiguration in ML cluster"],
+          "mitigations": ["Remove unnecessary sudo", "Container security policies", "RBAC"]
+        }
+      ]
+    },
+    {
+      "tacticId": "T0006",
+      "tacticName": "Defense Evasion",
+      "description": "Techniques to avoid detection by security controls.",
+      "techniques": [
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "definition": "Hide malicious code within model training notebooks or scripts.",
+          "examples": ["Encoded model poisoning script", "Obfuscated data exfiltration code"],
+          "mitigations": ["Static code analysis", "Bytecode analysis", "Behavioral monitoring"]
+        }
+      ]
+    },
+    {
+      "tacticId": "T0007",
+      "tacticName": "Discovery",
+      "description": "Adversary maps internal systems and AI infrastructure.",
+      "techniques": [
+        {
+          "id": "T1580",
+          "name": "Cloud Infrastructure Discovery",
+          "definition": "Query cloud APIs to discover ML infrastructure: ML pipelines, model storage, compute resources.",
+          "examples": ["Enumerating SageMaker endpoints", "Discovering Hugging Face model hub"],
+          "mitigations": ["CloudTrail logging", "API rate limiting", "Least privilege IAM"]
+        },
+        {
+          "id": "T1538",
+          "name": "Cloud Service Discovery",
+          "definition": "Identify open ML APIs or exposed model endpoints.",
+          "examples": ["Scanning for open MinIO buckets with training data", "Finding exposed model endpoints"],
+          "mitigations": ["Public access review", "VPC isolation", "API authentication"]
+        }
+      ]
+    },
+    {
+      "tacticId": "T0008",
+      "tacticName": "Lateral Movement",
+      "description": "Moving through network to access more critical AI systems.",
+      "techniques": [
+        {
+          "id": "T1210",
+          "name": "Exploitation of Remote Services",
+          "definition": "Exploit vulnerability in ML platform (Kubernetes, Spark cluster) to move laterally.",
+          "examples": ["Exploiting Kubernetes API vulnerability", "Lateral move via model serving infrastructure"],
+          "mitigations": ["Service hardening", "Network segmentation", "Patch management"]
+        }
+      ]
+    },
+    {
+      "tacticId": "T0009",
+      "tacticName": "Collection",
+      "description": "Gathering data and intelligence from AI systems.",
+      "techniques": [
+        {
+          "id": "T1557",
+          "name": "Man-in-the-Middle",
+          "definition": "Intercept data between ML components: training data in transit, model inference requests.",
+          "examples": ["Intercepting training data stream", "Sniffing model API traffic"],
+          "mitigations": ["TLS encryption", "Certificate pinning", "API authentication"]
+        },
+        {
+          "id": "T1123",
+          "name": "Audio Capture",
+          "definition": "Capture audio from AI inferencing (e.g., voice model input).",
+          "examples": ["Recording speech model inputs", "Capturing voice assistant conversations"],
+          "mitigations": ["Audio encryption", "Secure enclaves for sensitive data processing"]
+        }
+      ]
+    },
+    {
+      "tacticId": "T0010",
+      "tacticName": "Exfiltration",
+      "description": "Stealing data or models from AI systems.",
+      "techniques": [
+        {
+          "id": "T1020",
+          "name": "Automated Exfiltration",
+          "definition": "Automatically exfiltrate training data, model weights, or inference outputs.",
+          "examples": ["Automated model extraction via API queries", "Data exfiltration from training pipeline"],
+          "mitigations": ["DLP solutions", "Egress monitoring", "Data classification and protection"]
+        },
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "definition": "Exfiltrate data via public cloud storage or external APIs.",
+          "examples": ["Uploading stolen model to attacker's S3 bucket", "Model theft via cloud provider"],
+          "mitigations": ["Disable public cloud access", "Monitor outbound traffic", "DLP tools"]
+        }
+      ]
+    },
+    {
+      "tacticId": "T0011",
+      "tacticName": "Impact",
+      "description": "Disrupt or degrade AI system availability, integrity, or performance.",
+      "techniques": [
+        {
+          "id": "T1531",
+          "name": "Account Access Removal",
+          "definition": "Delete or disable accounts accessing critical ML systems to disrupt operations.",
+          "examples": ["Deleting data scientist accounts", "Disabling model serving access"],
+          "mitigations": ["Account recovery procedures", "Backup access mechanisms", "MFA"]
+        },
+        {
+          "id": "T1485",
+          "name": "Data Destruction",
+          "definition": "Delete or corrupt training data or model artifacts.",
+          "examples": ["Deleting model registry", "Corrupting training dataset"],
+          "mitigations": ["Data backup and recovery", "Immutable snapshots", "Access controls"]
+        }
+      ]
+    }
+  ],
+  "keyTerms": {
+    "tactic": "Category of behavior that represents what an adversary is trying to accomplish during an attack",
+    "technique": "Specific method an adversary uses to accomplish a tactic",
+    "procedure": "Implementation of technique specific to an adversary or threat actor",
+    "mitigation": "Technical or organizational control to reduce effectiveness of technique",
+    "detection": "Identifying evidence of technique usage in logs/telemetry"
+  },
+  "intersectionPoints": {
+    "with-cpmai": ["Risk management: categorizing and prioritizing security risks", "Communication: reporting security incidents to stakeholders", "Resource planning: staffing security team"],
+    "with-mitre-atlas": ["AI-specific extensions of ATT&CK techniques", "Model poisoning and evasion attacks", "Supply chain compromises"],
+    "with-mist-ai-rmf": ["Threat modeling and risk assessment", "Mitigation strategy implementation", "Continuous monitoring"]
+  }
+}

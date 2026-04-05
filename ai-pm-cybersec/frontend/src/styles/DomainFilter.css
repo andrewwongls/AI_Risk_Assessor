@@ -1,0 +1,79 @@
+.domain-filter {
+  display: flex;
+  flex-direction: column;
+}
+
+.domain-filter h3 {
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 1.1em;
+}
+
+.domain-filter .hint {
+  color: #999;
+  font-size: 0.85em;
+  margin-bottom: 16px;
+}
+
+.domain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.domain-checkbox {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.domain-checkbox:hover {
+  background: #f5f7fa;
+  border-color: #667eea;
+  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.1);
+}
+
+.domain-checkbox input[type="checkbox"] {
+  margin-top: 2px;
+  accent-color: #667eea;
+}
+
+.domain-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.domain-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95em;
+}
+
+.domain-desc {
+  color: #666;
+  font-size: 0.8em;
+  line-height: 1.3;
+}
+
+.clear-btn {
+  width: 100%;
+  background: #f0f0f0;
+  color: #333;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9em;
+  transition: all 0.3s;
+}
+
+.clear-btn:hover {
+  background: #e0e0e0;
+  border-color: #999;
+}

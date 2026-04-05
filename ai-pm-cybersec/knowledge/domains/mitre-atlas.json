@@ -1,0 +1,196 @@
+{
+  "domainId": "mitre-atlas",
+  "name": "MITRE ATLAS - Adversarial Tactics, Techniques, and Common Knowledge for AI",
+  "description": "Framework of adversarial techniques used against machine learning systems. Extends MITRE ATT&CK with AI-specific attacks including model poisoning, evasion, extraction, and supply chain threats.",
+  "pillars": [
+    {
+      "pillarId": "access",
+      "pillarName": "Initial Access & Execution",
+      "description": "How adversaries gain initial access to ML systems and execute attacks",
+      "techniques": [
+        {
+          "id": "T0001",
+          "name": "ML-Specific Supply Chain Compromise",
+          "definition": "Compromise pretrained model, dependency package, or dataset used in model development pipeline.",
+          "examples": ["Trojanized model on Hugging Face", "Poisoned PyPI package for ML library", "Malicious dataset in Kaggle"],
+          "mitigations": ["Dependency scanning and pinning", "Model signature verification", "Dataset validation", "Trusted source policy"]
+        },
+        {
+          "id": "T0002",
+          "name": "Model/Data Acquisition From Untrusted Sources",
+          "definition": "Use unvetted pretrained models or datasets containing backdoors or poisoning.",
+          "examples": ["Using free model from unknown source with embedded trojans", "Using public dataset with label noise or backdoor"],
+          "mitigations": ["Supplier vetting", "Source authentication", "Model auditing before deployment", "Behavioral testing"]
+        }
+      ]
+    },
+    {
+      "pillarId": "resource-development",
+      "pillarName": "Resource Development",
+      "description": "Preparation and resource gathering for ML attacks",
+      "techniques": [
+        {
+          "id": "T0003",
+          "name": "Crafting Adversarial Input Data",
+          "definition": "Create adversarial examples or poisoned training data specifically designed to degrade model performance.",
+          "examples": ["FGSM/PGD adversarial images to fool classifier", "Adversarial text prompts for NLP models", "Backdoor triggers in training data"],
+          "mitigations": ["Robust training methods", "Adversarial training", "Input sanitization", "Anomaly detection on inputs"]
+        },
+        {
+          "id": "T0004",
+          "name": "Probing ML API or System",
+          "definition": "Query model endpoints to understand model behavior, architecture, or extract information.",
+          "examples": ["Testing model with varied inputs to reverse-engineer logic", "API probing to determine model type", "Confidence score extraction via queries"],
+          "mitigations": ["Rate limiting", "Query monitoring", "Output obfuscation", "Model hiding techniques"]
+        }
+      ]
+    },
+    {
+      "pillarId": "attack-ml-model",
+      "pillarName": "Attack ML Model & Training Process",
+      "description": "Direct attacks on model training, inference, or model artifacts",
+      "techniques": [
+        {
+          "id": "T0005",
+          "name": "Adversarial Example Attack (Evasion)",
+          "definition": "Craft input examples that cause model misclassification without modifying underlying model.",
+          "categories": [
+            {
+              "name": "Targeted Evasion",
+              "description": "Specific misclassification to desired class",
+              "examples": ["Adversarial patch on stop sign → recognized as speed limit", "Prompt jailbreak of LLM"],
+              "mitigations": ["Adversarial training", "Robust model architecture", "Input validation", "Anomaly detection"]
+            },
+            {
+              "name": "Untargeted Evasion",
+              "description": "Any misclassification",
+              "examples": ["Adding noise to image → misclassified as anything", "Token injection in text → nonsensical output"],
+              "mitigations": ["Confidence thresholding", "Input preprocessing", "Detection mechanisms"]
+            }
+          ]
+        },
+        {
+          "id": "T0006",
+          "name": "Model Poisoning (Training Data Attack)",
+          "definition": "Inject or modify training data to introduce backdoors or degrade model performance.",
+          "categories": [
+            {
+              "name": "Clean Label Poisoning",
+              "description": "Poison training data without changing labels, harder to detect",
+              "examples": ["Adding subtle adversarial pattern to cat images labeled as 'cat'", "Injecting trojan trigger in benign training samples"],
+              "mitigations": ["Data validation", "Outlier detection", "Differential privacy", "Robust training"]
+            },
+            {
+              "name": "Targeted Poisoning",
+              "description": "Specific misclassification for target samples",
+              "examples": ["Backdoor attack: specific pattern → desired class", "Targeted model degradation on sensitive inputs"],
+              "mitigations": ["Model validation on clean test set", "Behavioral testing", "Provenance tracking"]
+            },
+            {
+              "name": "Untargeted Poisoning",
+              "description": "General model degradation",
+              "examples": ["Label flipping in training data", "Data corruption to reduce overall accuracy"],
+              "mitigations": ["Data quality monitoring", "Robust aggregation", "Byzantine-resilient training"]
+            }
+          ]
+        },
+        {
+          "id": "T0007",
+          "name": "Model Stealing / Extraction",
+          "definition": "Extract or replicate model through queries or unauthorized access.",
+          "categories": [
+            {
+              "name": "Query-Based Extraction",
+              "description": "Clone model behavior via repeated queries to API",
+              "examples": ["Querying classification API thousands of times → train surrogate model", "Extracting LLM behavior via prompting"],
+              "mitigations": ["Query rate limiting", "Output perturbation", "Authentication", "Query logging"]
+            },
+            {
+              "name": "Model File Theft",
+              "description": "Direct unauthorized access to model weights or artifacts",
+              "examples": ["Stealing model from unprotected S3 bucket", "Extracting PyTorch checkpoint from CI/CD pipeline"],
+              "mitigations": ["Access controls", "Encryption at rest", "Audit logging", "Data classification"]
+            }
+          ]
+        },
+        {
+          "id": "T0008",
+          "name": "Transfer Learning Attack",
+          "definition": "Attack pretrained model or use compromised pretrained model as base for downstream task.",
+          "examples": ["Fine-tuning poisoned ImageNet model", "Vulnerability inheriting from pretrained BERT model"],
+          "mitigations": ["Validate pretrained models", "Fine-tuning in isolated environment", "Behavioral testing after transfer"]
+        },
+        {
+          "id": "T0009",
+          "name": "GPU/Compute Resource Hijacking",
+          "definition": "Compromise GPU or shared compute resources to run cryptominers or steal data.",
+          "examples": ["Kubernetes pod exploit → GPU access", "Cloud compute instance takeover for cryptomining"],
+          "mitigations": ["Resource isolation", "RBAC", "Container security", "GPU monitoring"]
+        }
+      ]
+    },
+    {
+      "pillarId": "ml-supply-chain",
+      "pillarName": "ML Supply Chain Attack",
+      "description": "Compromises in model development pipeline and dependencies",
+      "techniques": [
+        {
+          "id": "T0010",
+          "name": "Dependency Poisoning",
+          "definition": "Inject malicious code into ML libraries, frameworks, or dependencies.",
+          "examples": ["PyPI package typosquatting (e.g., 'tensorflow' → 'tensoflow' with malicious code)", "Compromised NumPy release"],
+          "mitigations": ["Dependency scanning", "Source verification", "Pinned versions", "Software composition analysis"]
+        },
+        {
+          "id": "T0011",
+          "name": "Data Source Compromise",
+          "definition": "Compromise data source or data pipeline to introduce poisoned training data.",
+          "examples": ["Compromised database → training data contains backdoors", "Malicious API endpoint returning poisoned data"],
+          "mitigations": ["Data source authentication", "Data validation and checksums", "Monitoring for anomalies"]
+        },
+        {
+          "id": "T0012",
+          "name": "Model Repository Compromise",
+          "definition": "Compromise model registry, model hub, or checkpoint storage.",
+          "examples": ["Uploading malicious model to Hugging Face", "Compromised MLflow model registry"],
+          "mitigations": ["Model signing and verification", "Access controls", "Audit logging"]
+        }
+      ]
+    },
+    {
+      "pillarId": "ml-operational",
+      "pillarName": "Operational Security / Defense Evasion",
+      "description": "Techniques to evade detection and maintain stealth",
+      "techniques": [
+        {
+          "id": "T0013",
+          "name": "Trojan Trigger Obfuscation",
+          "definition": "Hide backdoor trigger in model to evade detection.",
+          "examples": ["Spectral signature for backdoor activation", "Trigger pattern designed to mimic natural data"],
+          "mitigations": ["Model interpretability tools", "Behavioral testing", "Trigger pattern detection"]
+        },
+        {
+          "id": "T0014",
+          "name": "Model Subversion",
+          "definition": "Subtle model behavior change that's hard to detect in testing.",
+          "examples": ["Model accurate on test set but fails on production samples", "Edge case failures in specific scenarios"],
+          "mitigations": ["Comprehensive testing", "Adversarial testing", "Continuous monitoring"]
+        }
+      ]
+    }
+  ],
+  "keyTerms": {
+    "adversarial-example": "Input carefully crafted to cause model misclassification",
+    "trojan-trigger": "Pattern in input data that activates backdoor behavior in model",
+    "model-extraction": "Replicating model behavior via API queries or unauthorized access",
+    "data-poisoning": "Injecting malicious or incorrect data into training dataset",
+    "backdoor": "Hidden mechanism allowing attacker to cause specific model behavior",
+    "transferability": "Adversarial examples effective across different models/architectures",
+    "robustness": "Model's resistance to adversarial perturbations and attacks"
+  },
+  "intersectionPoints": {
+    "with-cpmai": ["Resource planning: hiring ML security specialists", "Risk management: identifying ML-specific vulnerabilities", "Quality management: model validation pipelines"],
+    "with-mitre-attack": ["Both use tactic/technique framework", "ATLAS extends ATT&CK with ML-specific vectors", "Complementary: ATT&CK covers infrastructure, ATLAS covers model/data"],
+    "with-mist-ai-rmf": ["Threat modeling foundation for risk assessment", "Mitigation controls for ATLAS vectors", "Continuous monitoring for attack detection"]
+  }
+}

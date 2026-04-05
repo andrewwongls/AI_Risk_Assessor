@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Cybersecurity Trends Report 2025-2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0a0e1a;
+    color: #c9d1e0;
+    line-height: 1.6;
+  }
+  a { color: #4fc3f7; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1a2744 50%, #0d1b2a 100%);
+    border-bottom: 2px solid #1e3a5f;
+    padding: 60px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(0,120,212,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .header .badge {
+    display: inline-block;
+    background: rgba(0,120,212,0.2);
+    border: 1px solid #0078d4;
+    color: #4fc3f7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .header h1 span { color: #4fc3f7; }
+  .header .subtitle {
+    font-size: 1.1rem;
+    color: #8899aa;
+    max-width: 600px;
+    margin: 0 auto 24px;
+  }
+  .header .meta {
+    font-size: 0.82rem;
+    color: #556677;
+    letter-spacing: 1px;
+  }
+
+  /* NAV */
+  .toc {
+    background: #0d1520;
+    border-bottom: 1px solid #1e2d40;
+    padding: 14px 40px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .toc a {
+    color: #7a99bb;
+    text-decoration: none;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid #1e2d40;
+    transition: all 0.2s;
+  }
+  .toc a:hover { background: #1e2d40; color: #4fc3f7; }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* SECTIONS */
+  .section { margin-bottom: 56px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #1e2d40;
+  }
+  .section-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, #0078d4, #00c4ff);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #e0eaf8;
+  }
+  .section-number {
+    font-size: 0.75rem;
+    color: #4fc3f7;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* STAT CARDS */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: #0d1a2a;
+    border: 1px solid #1e3050;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #0078d4, #00c4ff);
+  }
+  .stat-card .value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #4fc3f7;
+    line-height: 1.1;
+  }
+  .stat-card .label {
+    font-size: 0.78rem;
+    color: #7a99bb;
+    margin-top: 6px;
+    line-height: 1.3;
+  }
+  .stat-card.red::after { background: linear-gradient(90deg, #d42020, #ff6b6b); }
+  .stat-card.red .value { color: #ff6b6b; }
+  .stat-card.green::after { background: linear-gradient(90deg, #00875a, #00d68f); }
+  .stat-card.green .value { color: #00d68f; }
+  .stat-card.yellow::after { background: linear-gradient(90deg, #a87800, #ffc107); }
+  .stat-card.yellow .value { color: #ffc107; }
+
+  /* TREND CARDS */
+  .trend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .trend-card {
+    background: #0d1a2a;
+    border: 1px solid #1e3050;
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .trend-card:hover { border-color: #0078d4; }
+  .trend-card .trend-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #4fc3f7;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .trend-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #e0eaf8;
+    margin-bottom: 10px;
+  }
+  .trend-card p {
+    font-size: 0.88rem;
+    color: #8899bb;
+    margin-bottom: 12px;
+  }
+  .trend-card .highlights { list-style: none; }
+  .trend-card .highlights li {
+    font-size: 0.82rem;
+    color: #7a99bb;
+    padding: 3px 0 3px 16px;
+    position: relative;
+  }
+  .trend-card .highlights li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #0078d4;
+  }
+  .severity-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .severity-critical { background: rgba(212,32,32,0.2); color: #ff6b6b; border: 1px solid rgba(212,32,32,0.4); }
+  .severity-high { background: rgba(212,100,0,0.2); color: #ffa040; border: 1px solid rgba(212,100,0,0.4); }
+  .severity-medium { background: rgba(168,120,0,0.2); color: #ffc107; border: 1px solid rgba(168,120,0,0.4); }
+  .severity-emerging { background: rgba(0,120,212,0.2); color: #4fc3f7; border: 1px solid rgba(0,120,212,0.4); }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin-bottom: 16px;
+  }
+  th {
+    background: #0d1a2a;
+    color: #4fc3f7;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 2px solid #1e3050;
+  }
+  td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #141f2e;
+    color: #9aafcc;
+    vertical-align: top;
+  }
+  tr:hover td { background: #0d1a2a; }
+  td strong { color: #c9d1e0; }
+
+  /* OWASP LIST */
+  .owasp-list { list-style: none; }
+  .owasp-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid #141f2e;
+  }
+  .owasp-num {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, #0078d4, #00c4ff);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .owasp-content strong { color: #e0eaf8; font-size: 0.9rem; display: block; }
+  .owasp-content span { color: #7a99bb; font-size: 0.82rem; }
+
+  /* PM SECTION */
+  .pm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .pm-card {
+    background: #0d1a2a;
+    border: 1px solid #1e3050;
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .pm-card h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #e0eaf8;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pm-card h3 .icon { font-size: 1.2rem; }
+  .pm-card ul { list-style: none; }
+  .pm-card ul li {
+    font-size: 0.84rem;
+    color: #8899bb;
+    padding: 5px 0 5px 16px;
+    position: relative;
+    border-bottom: 1px dashed #141f2e;
+  }
+  .pm-card ul li:last-child { border-bottom: none; }
+  .pm-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #0078d4;
+    font-size: 0.8rem;
+  }
+
+  /* ACTION PLAN */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 700px) { .roadmap { grid-template-columns: 1fr; } }
+  .roadmap-phase {
+    background: #0d1a2a;
+    border: 1px solid #1e3050;
+    border-radius: 12px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .roadmap-phase::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .phase-1::before { background: linear-gradient(90deg, #0078d4, #00c4ff); }
+  .phase-2::before { background: linear-gradient(90deg, #a87800, #ffc107); }
+  .phase-3::before { background: linear-gradient(90deg, #00875a, #00d68f); }
+  .roadmap-phase .phase-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .phase-1 .phase-label { color: #4fc3f7; }
+  .phase-2 .phase-label { color: #ffc107; }
+  .phase-3 .phase-label { color: #00d68f; }
+  .roadmap-phase h3 { color: #e0eaf8; font-size: 1rem; margin-bottom: 14px; }
+  .roadmap-phase ul { list-style: none; }
+  .roadmap-phase ul li {
+    font-size: 0.83rem;
+    color: #8899bb;
+    padding: 5px 0 5px 18px;
+    position: relative;
+    border-bottom: 1px dashed #141f2e;
+  }
+  .roadmap-phase ul li:last-child { border-bottom: none; }
+  .roadmap-phase ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #1e6091;
+    font-size: 0.75rem;
+  }
+
+  /* INFO BOX */
+  .info-box {
+    background: rgba(0,120,212,0.08);
+    border: 1px solid rgba(0,120,212,0.3);
+    border-left: 4px solid #0078d4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+    color: #8aaccc;
+  }
+  .info-box strong { color: #4fc3f7; }
+
+  .warn-box {
+    background: rgba(212,32,32,0.07);
+    border: 1px solid rgba(212,32,32,0.25);
+    border-left: 4px solid #d42020;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+    color: #cc8a8a;
+  }
+  .warn-box strong { color: #ff6b6b; }
+
+  /* MARKET BAR */
+  .market-bar { margin-bottom: 12px; }
+  .market-bar .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: #8899bb;
+    margin-bottom: 5px;
+  }
+  .market-bar .bar-label strong { color: #c9d1e0; }
+  .bar-track {
+    background: #141f2e;
+    border-radius: 4px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #0078d4, #00c4ff);
+    transition: width 0.5s;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #060c14;
+    border-top: 1px solid #1e2d40;
+    padding: 30px 40px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: #445566;
+  }
+  footer p { margin-bottom: 6px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.8rem; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .toc { padding: 12px 16px; }
+    .container { padding: 24px 16px; }
+  }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .header { background: #1a2744; }
+    .toc { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="badge">Intelligence Report</div>
+  <h1>AI <span>Cybersecurity</span> Trends</h1>
+  <p class="subtitle">Comprehensive analysis of the AI-driven threat landscape and defense strategies for 2025-2026</p>
+  <p class="meta">Prepared for: AI Cybersecurity Project Manager &nbsp;|&nbsp; Report Date: March 2026 &nbsp;|&nbsp; Classification: Public</p>
+</div>
+
+<!-- NAV -->
+<nav class="toc">
+  <a href="#exec">Executive Summary</a>
+  <a href="#market">Market Overview</a>
+  <a href="#trends">Top 8 Trends</a>
+  <a href="#threats">Threat Actors</a>
+  <a href="#llm">LLM Vulnerabilities</a>
+  <a href="#frameworks">Frameworks</a>
+  <a href="#pm">PM Playbook</a>
+  <a href="#action">Action Plan</a>
+</nav>
+
+<div class="container">
+
+  <!-- 1. EXECUTIVE SUMMARY -->
+  <section class="section" id="exec">
+    <div class="section-header">
+      <div class="section-icon">&#x26A1;</div>
+      <div>
+        <span class="section-number">SECTION 01</span>
+        <h2>Executive Summary</h2>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>Critical Signal:</strong> AI is simultaneously the most powerful attack weapon and the most essential defense tool in 2026. Organizations that fail to adopt AI-driven security will face an asymmetric disadvantage against adversaries who already have.
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card red">
+        <div class="value">40%</div>
+        <div class="label">of all cyberattacks are now AI-driven</div>
+      </div>
+      <div class="stat-card red">
+        <div class="value">+72%</div>
+        <div class="label">increase in AI-assisted attacks vs. 2024</div>
+      </div>
+      <div class="stat-card red">
+        <div class="value">+1,265%</div>
+        <div class="label">surge in phishing due to generative AI</div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="value">$5.72M</div>
+        <div class="label">average cost of an AI-powered breach</div>
+      </div>
+      <div class="stat-card green">
+        <div class="value">$1.9M</div>
+        <div class="label">breach cost reduction with extensive AI defense</div>
+      </div>
+      <div class="stat-card green">
+        <div class="value">97%</div>
+        <div class="label">of orgs using or planning AI-enabled security</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">$29.6B</div>
+        <div class="label">global AI cybersecurity market in 2025</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">$167.8B</div>
+        <div class="label">projected market size by 2035 (18.9% CAGR)</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>The Core Tension:</strong> 87% of security leaders now identify AI-related vulnerabilities as the fastest-growing cyber risk — yet the same AI capabilities are enabling organizations to detect and respond to threats 88% faster, saving millions per incident. The race is on to adopt AI defenses before adversaries outpace you.
+    </div>
+  </section>
+
+  <!-- 2. MARKET OVERVIEW -->
+  <section class="section" id="market">
+    <div class="section-header">
+      <div class="section-icon">&#x1F4CA;</div>
+      <div>
+        <span class="section-number">SECTION 02</span>
+        <h2>AI Cybersecurity Market Overview</h2>
+      </div>
+    </div>
+
+    <div class="stat-grid" style="margin-bottom:28px;">
+      <div class="stat-card">
+        <div class="value">$29.6B</div>
+        <div class="label">2025 market size</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">$35.4B</div>
+        <div class="label">2026 projection</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">$134.6B</div>
+        <div class="label">2030 projection (Grand View)</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">$167.8B</div>
+        <div class="label">2035 projection (Precedence)</div>
+      </div>
+    </div>
+
+    <h3 style="color:#c9d1e0; margin-bottom:16px; font-size:1rem;">Regional Market Share (2025)</h3>
+    <div class="market-bar">
+      <div class="bar-label"><strong>North America</strong><span>~35%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:35%"></div></div>
+    </div>
+    <div class="market-bar">
+      <div class="bar-label"><strong>Europe</strong><span>~28%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:28%; background: linear-gradient(90deg,#6a00d4,#b04cff)"></div></div>
+    </div>
+    <div class="market-bar">
+      <div class="bar-label"><strong>Asia-Pacific</strong><span>~25%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:25%; background: linear-gradient(90deg,#00875a,#00d68f)"></div></div>
+    </div>
+    <div class="market-bar">
+      <div class="bar-label"><strong>Rest of World</strong><span>~12%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:12%; background: linear-gradient(90deg,#a87800,#ffc107)"></div></div>
+    </div>
+
+    <p style="margin-top:20px; font-size:0.85rem; color:#7a99bb;">
+      GenAI-specific cybersecurity is growing even faster: USD $8.65B in 2025 → $35.5B by 2031 (26.5% CAGR).
+      82% of IT decision-makers planned AI-driven security investments in 2025-2026.
+      AI is expanding a $2 trillion total addressable market for cybersecurity providers.
+    </p>
+  </section>
+
+  <!-- 3. TOP 8 TRENDS -->
+  <section class="section" id="trends">
+    <div class="section-header">
+      <div class="section-icon">&#x1F4A1;</div>
+      <div>
+        <span class="section-number">SECTION 03</span>
+        <h2>Top 8 Trends Shaping 2025-2026</h2>
+      </div>
+    </div>
+
+    <div class="trend-grid">
+
+      <div class="trend-card">
+        <div class="trend-num">Trend 01</div>
+        <span class="severity-badge severity-critical">Critical</span>
+        <h3>AI-Driven Threat Escalation</h3>
+        <p>AI has fundamentally shifted the attack economy — enabling sophisticated campaigns at unprecedented scale and speed with minimal human effort.</p>
+        <ul class="highlights">
+          <li>40% of all attacks are now AI-driven</li>
+          <li>72% YoY increase in AI-assisted attacks</li>
+          <li>80%+ of phishing emails use AI assistance</li>
+          <li>$30B in projected global damages from AI attacks</li>
+          <li>AI performs 80-90% of campaign execution autonomously</li>
+        </ul>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">Trend 02</div>
+        <span class="severity-badge severity-critical">Critical</span>
+        <h3>Agentic AI as Emerging Attack Surface</h3>
+        <p>Autonomous AI agents introduce entirely new risk categories — non-human identities, privilege escalation, and prompt injection at machine speed.</p>
+        <ul class="highlights">
+          <li>Non-human identities (NHIs): API keys, service accounts, tokens</li>
+          <li>300,000+ ChatGPT credentials listed on dark web in 2025</li>
+          <li>Prompt injection enables unauthorized data access</li>
+          <li>Memory poisoning can corrupt agent decision-making</li>
+          <li>First large-scale agentic AI incidents expected in 2026</li>
+        </ul>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">Trend 03</div>
+        <span class="severity-badge severity-critical">Critical</span>
+        <h3>Deepfakes & Synthetic Media Attacks</h3>
+        <p>AI-generated voice and video now routinely impersonate executives for business email compromise and CEO fraud at industrial scale.</p>
+        <ul class="highlights">
+          <li>37% rise in AI-assisted BEC attempts (FBI IC3 2025)</li>
+          <li>Deepfake voice used in executive impersonation</li>
+          <li>AI-generated phishing with unprecedented realism</li>
+          <li>Polymorphic malware auto-evades signature detection</li>
+          <li>Dark web deepfake-as-a-service tools proliferating</li>
+        </ul>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">Trend 04</div>
+        <span class="severity-badge severity-high">High</span>
+        <h3>AI-Powered Defense Revolution</h3>
+        <p>Organizations deploying AI-driven security see dramatically lower breach costs and faster detection — making AI adoption a business imperative, not a nice-to-have.</p>
+        <ul class="highlights">
+          <li>$1.9M average reduction in cost per breach with AI</li>
+          <li>88% of security teams report significant time savings</li>
+          <li>97% of orgs using or planning AI-enabled security</li>
+          <li>Sub-60-day detection now achievable via AI automation</li>
+          <li>AI-driven SIEM/XDR platforms dominating new deployments</li>
+        </ul>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">Trend 05</div>
+        <span class="severity-badge severity-high">High</span>
+        <h3>LLM & GenAI Security Vulnerabilities</h3>
+        <p>Large language models introduce a new attack surface — OWASP's Top 10 for LLMs covers prompt injection, data poisoning, insecure output handling, and more.</p>
+        <ul class="highlights">
+          <li>Prompt injection: manipulating AI to bypass restrictions</li>
+          <li>Training data poisoning corrupts model behavior</li>
+          <li>System prompt leakage exposes sensitive configurations</li>
+          <li>Model theft via adversarial extraction techniques</li>
+          <li>Insecure RAG pipelines enabling data exfiltration</li>
+        </ul>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">Trend 06</div>
+        <span class="severity-badge severity-high">High</span>
+        <h3>Supply Chain & Third-Party AI Risk</h3>
+        <p>AI integration through third-party models, SaaS platforms, and open-source components has dramatically expanded the supply chain attack surface.</p>
+        <ul class="highlights">
+          <li>65% of large companies cite this as top challenge (up from 54%)</li>
+          <li>SaaS platforms targeted via API exploitation</li>
+          <li>Compromised third-party AI models and datasets</li>
+          <li>Misconfiguration in AI pipelines enabling data exposure</li>
+          <li>Vendor AI governance increasingly audited by clients</li>
+        </ul>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">Trend 07</div>
+        <span class="severity-badge severity-emerging">Emerging</span>
+        <h3>Post-Quantum Cryptography Migration</h3>
+        <p>Government mandates will require critical infrastructure to transition to quantum-resistant cryptography — the largest crypto migration in history.</p>
+        <ul class="highlights">
+          <li>PQC mandates for critical infra beginning 2026</li>
+          <li>"Harvest now, decrypt later" attacks already underway</li>
+          <li>NIST PQC standards finalized (CRYSTALS-Kyber, Dilithium)</li>
+          <li>Long migration timelines require starting now</li>
+          <li>Crypto agility becoming an architecture requirement</li>
+        </ul>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-num">Trend 08</div>
+        <span class="severity-badge severity-medium">Medium</span>
+        <h3>AI Governance & Compliance Frameworks</h3>
+        <p>Regulatory and standards bodies are rapidly developing AI-specific security frameworks — organizations must integrate these into their governance posture.</p>
+        <ul class="highlights">
+          <li>NIST Cyber AI Profile (NISTIR 8596) released Dec 2025</li>
+          <li>OWASP Top 10 for LLMs updated for 2025</li>
+          <li>DASF v3.0 adds 35 new AI technical risks</li>
+          <li>AI security assessments doubled (37% → 64% in 2026)</li>
+          <li>GDPR enforcement expanding to AI systems</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. THREAT ACTORS -->
+  <section class="section" id="threats">
+    <div class="section-header">
+      <div class="section-icon">&#x1F3AF;</div>
+      <div>
+        <span class="section-number">SECTION 04</span>
+        <h2>Threat Actor Landscape</h2>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Actor / Group</th>
+          <th>AI Capabilities Used</th>
+          <th>Targets</th>
+          <th>Risk Level</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>China-Nexus APTs</strong></td>
+          <td>Used Google Gemini across full attack lifecycle — reconnaissance, phishing research, lateral movement, code generation</td>
+          <td>Vietnamese critical infrastructure, cloud platforms (vSphere, Kubernetes), government agencies</td>
+          <td><span class="severity-badge severity-critical" style="font-size:0.72rem;">Critical</span></td>
+        </tr>
+        <tr>
+          <td><strong>North Korea</strong></td>
+          <td>AI-assisted identity fabrication; embedded remote workers in target organizations using AI-generated personas</td>
+          <td>Tech companies, financial sector, defense contractors</td>
+          <td><span class="severity-badge severity-critical" style="font-size:0.72rem;">Critical</span></td>
+        </tr>
+        <tr>
+          <td><strong>Cl0p Ransomware</strong></td>
+          <td>Exploited critical vulnerabilities + deployed ransomware; AI-assisted target prioritization</td>
+          <td>Enterprise, healthcare, financial services globally</td>
+          <td><span class="severity-badge severity-high" style="font-size:0.72rem;">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>Medusa Ransomware</strong></td>
+          <td>AI-enhanced phishing campaigns; automated credential harvesting</td>
+          <td>Healthcare, education, government</td>
+          <td><span class="severity-badge severity-high" style="font-size:0.72rem;">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>Aisuru Botnet</strong></td>
+          <td>AI-coordinated IoT botnet; 4M infected devices for record 29.7 Tbps DDoS attack (Q3 2025)</td>
+          <td>Cloud providers, CDN infrastructure, gaming platforms</td>
+          <td><span class="severity-badge severity-high" style="font-size:0.72rem;">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>Dark Web Brokers</strong></td>
+          <td>AI platform credential harvesting; 300,000+ ChatGPT credentials sold in 2025</td>
+          <td>AI platform users, enterprise GenAI deployments</td>
+          <td><span class="severity-badge severity-medium" style="font-size:0.72rem;">Medium</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="info-box">
+      <strong>Key Insight:</strong> Nation-state actors have integrated AI across nearly all phases of the attack lifecycle — not just generation, but planning, reconnaissance, lateral movement, and persistence. This reduces the skill barrier for sophisticated attacks and accelerates campaign execution from weeks to hours.
+    </div>
+  </section>
+
+  <!-- 5. LLM VULNERABILITIES -->
+  <section class="section" id="llm">
+    <div class="section-header">
+      <div class="section-icon">&#x1F916;</div>
+      <div>
+        <span class="section-number">SECTION 05</span>
+        <h2>OWASP Top 10 for LLM Applications (2025)</h2>
+      </div>
+    </div>
+
+    <p style="margin-bottom:20px; font-size:0.88rem; color:#8899bb;">Every organization deploying LLMs or AI-powered products must assess these vulnerabilities. These represent the most critical security risks in AI-driven applications.</p>
+
+    <ol class="owasp-list">
+      <li>
+        <div class="owasp-num">01</div>
+        <div class="owasp-content">
+          <strong>Prompt Injection</strong>
+          <span>Malicious inputs manipulate the model to bypass safety filters, execute unauthorized commands, or exfiltrate data. Both direct and indirect injection vectors are active in the wild.</span>
+        </div>
+      </li>
+      <li>
+        <div class="owasp-num">02</div>
+        <div class="owasp-content">
+          <strong>Insecure Output Handling</strong>
+          <span>Unvalidated LLM outputs consumed by downstream systems can trigger XSS, SQL injection, SSRF, or remote code execution. Treat all LLM output as untrusted input.</span>
+        </div>
+      </li>
+      <li>
+        <div class="owasp-num">03</div>
+        <div class="owasp-content">
+          <strong>Training Data Poisoning</strong>
+          <span>Adversaries corrupt training datasets to introduce backdoors, biases, or vulnerabilities that persist through fine-tuning and deployment.</span>
+        </div>
+      </li>
+      <li>
+        <div class="owasp-num">04</div>
+        <div class="owasp-content">
+          <strong>Model Denial of Service</strong>
+          <span>Crafted inputs that trigger recursive processing or extremely high-cost computations can render AI services unavailable or cause runaway cloud costs.</span>
+        </div>
+      </li>
+      <li>
+        <div class="owasp-num">05</div>
+        <div class="owasp-content">
+          <strong>Supply Chain Vulnerabilities</strong>
+          <span>Compromised third-party models, pre-trained weights, datasets, plugins, and libraries introduce risks before code even runs in production.</span>
+        </div>
+      </li>
+      <li>
+        <div class="owasp-num">06</div>
+        <div class="owasp-content">
+          <strong>Vector & Embedding Weaknesses</strong>
+          <span>Insecure RAG (Retrieval-Augmented Generation) pipelines can be exploited to retrieve sensitive documents, manipulate context windows, or bypass access controls.</span>
+        </div>
+      </li>
+      <li>
+        <div class="owasp-num">07</div>
+        <div class="owasp-content">
+          <strong>System Prompt Leakage</strong>
+          <span>Critical flaw where carefully crafted queries extract system prompts containing proprietary instructions, business logic, or sensitive configuration data.</span>
+        </div>
+      </li>
+      <li>
+        <div class="owasp-num">08</div>
+        <div class="owasp-content">
+          <strong>Excessive Agency</strong>
+          <span>Agentic AI granted excessive permissions, tools, or autonomy can take unintended or damaging actions — including data deletion, external service calls, or privilege escalation.</span>
+        </div>
+      </li>
+      <li>
+        <div class="owasp-num">09</div>
+        <div class="owasp-content">
+          <strong>Overreliance</strong>
+          <span>Over-trusting AI outputs without human verification leads to misinformation propagation, incorrect security decisions, and compliance failures in critical workflows.</span>
+        </div>
+      </li>
+      <li>
+        <div class="owasp-num">10</div>
+        <div class="owasp-content">
+          <strong>Model Theft</strong>
+          <span>Adversaries extract model weights, architecture, or capabilities through adversarial queries — enabling competitive intelligence theft, jailbreak development, or model replication.</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 6. FRAMEWORKS -->
+  <section class="section" id="frameworks">
+    <div class="section-header">
+      <div class="section-icon">&#x1F4CB;</div>
+      <div>
+        <span class="section-number">SECTION 06</span>
+        <h2>Key Frameworks & Standards</h2>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Framework</th>
+          <th>Publisher</th>
+          <th>Focus</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>NIST Cyber AI Profile (NISTIR 8596)</strong></td>
+          <td>NIST</td>
+          <td>Maps CSF 2.0 to AI-specific security controls: securing AI systems, AI-enabled defense, countering AI attacks. 6 functions: Govern, Identify, Protect, Detect, Respond, Recover</td>
+          <td><span style="color:#ffc107; font-size:0.8rem;">Preliminary Draft (Dec 2025)</span></td>
+        </tr>
+        <tr>
+          <td><strong>NIST AI Risk Management Framework (AI RMF)</strong></td>
+          <td>NIST</td>
+          <td>Comprehensive AI risk lifecycle framework covering governance, mapping, measurement, and management of AI risks</td>
+          <td><span style="color:#00d68f; font-size:0.8rem;">Active</span></td>
+        </tr>
+        <tr>
+          <td><strong>OWASP Top 10 for LLMs (2025)</strong></td>
+          <td>OWASP Foundation</td>
+          <td>Top 10 critical security risks for LLM applications. Updated annually. Used as baseline for AI AppSec assessments</td>
+          <td><span style="color:#00d68f; font-size:0.8rem;">Active — 2025 Edition</span></td>
+        </tr>
+        <tr>
+          <td><strong>Databricks AI Security Framework (DASF v3.0)</strong></td>
+          <td>Databricks</td>
+          <td>13 system components, 35 new technical AI risks, 6 new mitigation controls. First framework to comprehensively address Agentic AI security</td>
+          <td><span style="color:#00d68f; font-size:0.8rem;">Active</span></td>
+        </tr>
+        <tr>
+          <td><strong>Google SAIF (Secure AI Framework)</strong></td>
+          <td>Google</td>
+          <td>6-pillar framework for building and deploying secure AI systems at scale across the ML supply chain</td>
+          <td><span style="color:#00d68f; font-size:0.8rem;">Active</span></td>
+        </tr>
+        <tr>
+          <td><strong>CSA AI Control Frameworks</strong></td>
+          <td>Cloud Security Alliance</td>
+          <td>Cloud-centric AI security controls complementing NIST. Particularly relevant for SaaS and multi-tenant AI deployments</td>
+          <td><span style="color:#00d68f; font-size:0.8rem;">Active</span></td>
+        </tr>
+        <tr>
+          <td><strong>NIST Post-Quantum Cryptography Standards</strong></td>
+          <td>NIST</td>
+          <td>CRYSTALS-Kyber (key encapsulation) and CRYSTALS-Dilithium (signatures) finalized. Cryptographic agility roadmaps now required for gov/critical infra</td>
+          <td><span style="color:#ffc107; font-size:0.8rem;">Finalized — Migration Mandated</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 7. PM PLAYBOOK -->
+  <section class="section" id="pm">
+    <div class="section-header">
+      <div class="section-icon">&#x1F9ED;</div>
+      <div>
+        <span class="section-number">SECTION 07</span>
+        <h2>How to Tap These Trends as an AI Cybersecurity PM</h2>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>Your Opportunity:</strong> 48% of IT decision-makers cite lack of AI expertise as their #1 adoption barrier. You are positioned at the intersection of AI, security, and project delivery — a combination in critically short supply. Demand for professionals with combined AI + cybersecurity + PM skills is outpacing supply by a significant margin.
+    </div>
+
+    <div class="pm-grid">
+
+      <div class="pm-card">
+        <h3><span class="icon">&#x1F3AF;</span> Strategic Positioning</h3>
+        <ul>
+          <li>Champion AI governance frameworks in your org (NIST AI RMF, OWASP LLM)</li>
+          <li>Own the AI security risk register — build it if it doesn't exist</li>
+          <li>Bridge the gap between AI product teams and security teams</li>
+          <li>Become the AI red-teaming program owner</li>
+          <li>Lead post-quantum cryptography migration planning</li>
+          <li>"Trust as a competitive differentiator" — make it your PM KPI</li>
+        </ul>
+      </div>
+
+      <div class="pm-card">
+        <h3><span class="icon">&#x1F9E0;</span> Skills to Develop</h3>
+        <ul>
+          <li>LLM security: prompt injection, data poisoning, model theft</li>
+          <li>Agentic AI risk assessment and NHI governance</li>
+          <li>AI/ML threat modeling methodologies (STRIDE for AI)</li>
+          <li>Secure AI development lifecycle (DevSecAI)</li>
+          <li>Deepfake detection and synthetic media policy</li>
+          <li>Post-quantum cryptography fundamentals</li>
+          <li>NIST CSF 2.0 and NISTIR 8596 framework mastery</li>
+        </ul>
+      </div>
+
+      <div class="pm-card">
+        <h3><span class="icon">&#x1F4BC;</span> High-Value Project Types</h3>
+        <ul>
+          <li>AI security assessment programs for deployed LLMs</li>
+          <li>AI-powered SIEM/XDR implementation and integration</li>
+          <li>Non-human identity (NHI) inventory and governance</li>
+          <li>GenAI usage policy and data loss prevention</li>
+          <li>PQC migration roadmap and execution</li>
+          <li>Deepfake incident response playbook development</li>
+          <li>Third-party AI vendor risk assessment program</li>
+          <li>Continuous AI red-teaming and adversarial testing</li>
+        </ul>
+      </div>
+
+      <div class="pm-card">
+        <h3><span class="icon">&#x1F4DD;</span> Certifications & Learning</h3>
+        <ul>
+          <li>ISACA CISM + AI security specialization tracks</li>
+          <li>ISC2 CISSP with AI domain focus</li>
+          <li>SANS AI security courses (emerging catalog)</li>
+          <li>Google SAIF and Anthropic responsible AI training</li>
+          <li>NIST AI RMF implementation training</li>
+          <li>Practical DevSecOps AI Security Engineer path</li>
+          <li>Cloud provider AI security certifications (AWS, Azure)</li>
+        </ul>
+      </div>
+
+      <div class="pm-card">
+        <h3><span class="icon">&#x26A1;</span> Quick Wins (Next 30 Days)</h3>
+        <ul>
+          <li>Audit current AI tool usage across your org</li>
+          <li>Map AI integrations to OWASP LLM Top 10</li>
+          <li>Deploy MFA hardening for all AI platform accounts</li>
+          <li>Draft GenAI acceptable use policy</li>
+          <li>Present AI threat landscape to leadership</li>
+          <li>Identify and document all non-human identities</li>
+        </ul>
+      </div>
+
+      <div class="pm-card">
+        <h3><span class="icon">&#x1F4B0;</span> Business Case Language</h3>
+        <ul>
+          <li>"AI-powered defense reduces breach cost by $1.9M on average"</li>
+          <li>"40% of attacks are AI-driven — manual defense creates gap"</li>
+          <li>"97% of competitors are adopting AI-enabled security"</li>
+          <li>"Regulatory mandates (NIST, GDPR) require AI governance"</li>
+          <li>"PQC migration has mandatory government timelines starting 2026"</li>
+          <li>"AI skill gap = 48% of orgs struggling to hire — act now"</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div style="margin-top:28px;">
+      <h3 style="color:#c9d1e0; margin-bottom:16px; font-size:1rem;">Key Skills Gap You Can Fill</h3>
+      <div class="market-bar">
+        <div class="bar-label"><strong>Orgs lacking AI security expertise</strong><span>48%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:48%; background:linear-gradient(90deg,#d42020,#ff6b6b)"></div></div>
+      </div>
+      <div class="market-bar">
+        <div class="bar-label"><strong>Cybersecurity pros pursuing AI qualifications</strong><span>70%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
+      </div>
+      <div class="market-bar">
+        <div class="bar-label"><strong>Teams expecting AI to create new specialized roles</strong><span>73%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:73%; background:linear-gradient(90deg,#00875a,#00d68f)"></div></div>
+      </div>
+      <div class="market-bar">
+        <div class="bar-label"><strong>Orgs with AI security governance in place</strong><span>64%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:64%; background:linear-gradient(90deg,#a87800,#ffc107)"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ACTION PLAN -->
+  <section class="section" id="action">
+    <div class="section-header">
+      <div class="section-icon">&#x1F680;</div>
+      <div>
+        <span class="section-number">SECTION 08</span>
+        <h2>30 / 60 / 90 Day Action Plan</h2>
+      </div>
+    </div>
+
+    <p style="margin-bottom:24px; font-size:0.88rem; color:#8899bb;">A structured roadmap for positioning yourself and your organization to capitalize on AI cybersecurity trends.</p>
+
+    <div class="roadmap">
+
+      <div class="roadmap-phase phase-1">
+        <div class="phase-label">Days 1-30</div>
+        <h3>Assess & Baseline</h3>
+        <ul>
+          <li>Inventory all AI/ML tools used across the organization</li>
+          <li>Map existing AI integrations against OWASP LLM Top 10</li>
+          <li>Identify all non-human identities (API keys, service accounts)</li>
+          <li>Audit MFA coverage — enforce phishing-resistant MFA</li>
+          <li>Draft initial AI acceptable use policy</li>
+          <li>Present AI threat landscape briefing to leadership</li>
+          <li>Subscribe to NIST AI RMF and OWASP LLM update feeds</li>
+          <li>Register for one AI security certification course</li>
+        </ul>
+      </div>
+
+      <div class="roadmap-phase phase-2">
+        <div class="phase-label">Days 31-60</div>
+        <h3>Build & Govern</h3>
+        <ul>
+          <li>Establish AI security risk register using NIST AI RMF</li>
+          <li>Launch GenAI data loss prevention (DLP) controls</li>
+          <li>Run first AI red-team / adversarial prompt injection exercise</li>
+          <li>Conduct third-party AI vendor risk assessments</li>
+          <li>Implement SPF/DKIM/DMARC + AI-powered phishing filters</li>
+          <li>Create NHI governance process (rotation, least privilege)</li>
+          <li>Develop PQC migration assessment and roadmap draft</li>
+          <li>Build AI security metrics dashboard for leadership</li>
+        </ul>
+      </div>
+
+      <div class="roadmap-phase phase-3">
+        <div class="phase-label">Days 61-90</div>
+        <h3>Scale & Differentiate</h3>
+        <ul>
+          <li>Deploy AI-powered SIEM/XDR or enhance existing platform</li>
+          <li>Launch continuous AI security validation program</li>
+          <li>Formalize deepfake incident response playbook</li>
+          <li>Present PQC migration business case to leadership</li>
+          <li>Align org AI governance with NISTIR 8596 (when final)</li>
+          <li>Pilot agentic AI security monitoring tools</li>
+          <li>Achieve first AI security certification milestone</li>
+          <li>Publish internal AI security posture report to stakeholders</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="info-box" style="margin-top:28px;">
+      <strong>Success Metrics to Track:</strong> Mean time to detect AI-assisted threats | Number of AI integrations assessed | NHI inventory coverage | GenAI policy adoption rate | Cost avoidance from AI-powered defenses | AI security training completion rate
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon">&#x1F4DA;</div>
+      <div>
+        <span class="section-number">SOURCES</span>
+        <h2>Key References</h2>
+      </div>
+    </div>
+    <p style="font-size:0.82rem; color:#556677; line-height:2;">
+      IBM Think Insights (2026) · Gartner Top Cybersecurity Trends 2026 · WEF Global Cybersecurity Outlook 2026 ·
+      ISACA Cybersecurity Trends 2026 · Darktrace Year Ahead Report 2026 · McKinsey AI Cybersecurity Report ·
+      Palo Alto Networks Cyber Predictions · Check Point AI Security Report 2025 ·
+      NIST NISTIR 8596 Preliminary Draft (Dec 2025) · OWASP Top 10 for LLM Applications 2025 ·
+      Databricks DASF v3.0 · Google GTIG AI Threat Tracker · Microsoft Digital Defense Report 2025 ·
+      ISC2 Cybersecurity Workforce Study 2025 · Precedence Research AI Cybersecurity Market Report ·
+      Grand View Research AI Security Market Analysis · Cybersecurity Ventures 2026 Report ·
+      Cloud Security Alliance AI Security Frameworks · World Economic Forum Non-Human Identities Report ·
+      DeepStrike AI Cybersecurity Statistics 2025 · Experian Cybersecurity Threat Report 2026
+    </p>
+  </section>
+
+</div>
+
+<footer>
+  <p><strong style="color:#4fc3f7;">AI Cybersecurity Trends Report 2025-2026</strong></p>
+  <p>Prepared for AI Cybersecurity Project Manager · March 2026 · Research compiled from 50+ industry sources</p>
+  <p style="margin-top:10px; color:#333d4a;">This report is for informational and strategic planning purposes. Market projections are estimates from cited research firms.</p>
+</footer>
+
+</body>
+</html>
