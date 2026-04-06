@@ -25,3 +25,10 @@ Domain workflows live under `workflows/` (e.g. `research-brief.md`). Full Skill 
 - workflows/ - workflow instruction files (plain English recipes the agent follows); includes master agent and routing rules
 - output/ - finished deliverables (reports, drafts, analysis)
 - resources/ - reference docs, templates, skill registry and inventory
+- tools/ - utilities; see [tools/claude-statusline.ps1](tools/claude-statusline.ps1)
+
+# Claude Code status line (persistent bottom bar)
+
+A PowerShell status line script lives in `tools/claude-statusline.ps1`. **Installed copy:** `~/.claude/statusline.ps1` with `statusLine` in `~/.claude/settings.json` (see [Anthropic docs](https://code.claude.com/docs/en/statusline.md)). After edits to the repo copy, sync to `~/.claude/statusline.ps1` or point `command` at this file. **Do not** set `disableAllHooks` to `true` (it disables the status line).
+
+**Quick test:** save sample JSON to a file, then `Get-Content path\to\sample.json -Raw | powershell -NoProfile -ExecutionPolicy Bypass -File path\to\claude-statusline.ps1`.
